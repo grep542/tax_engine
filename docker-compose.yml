@@ -1,0 +1,66 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: tax_engine
+      POSTGRES_USER: tax_user
+      POSTGRES_PASSWORD: tax_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgres://tax_user:tax_password@postgres:5432/tax_engine
+      REDIS_URL: redis://redis:6379/
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      ANTHROPIC_MODEL: claude-sonnet-4-20250514
+      UPLOAD_DIR: uploads
+      BIND_ADDRESS: 0.0.0.0:3000
+      WORKER_CONCURRENCY: 4
+      SERVICE_MODE: api
+    ports:
+      - "3000:3000"
+    volumes:
+      - uploads_data:/app/uploads
+
+  worker:
+    build: .
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgres://tax_user:tax_password@postgres:5432/tax_engine
+      REDIS_URL: redis://redis:6379/
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      ANTHROPIC_MODEL: claude-sonnet-4-20250514
+      UPLOAD_DIR: uploads
+      WORKER_CONCURRENCY: 4
+      SERVICE_MODE: worker
+    volumes:
+      - uploads_data:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      - api
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://127.0.0.1:3000
+    ports:
+      - "3001:3001"
+
+volumes:
+  postgres_data:
+  uploads_data:

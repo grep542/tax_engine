@@ -1,0 +1,11 @@
+[claude]
+model = "claude-sonnet-4-20250514"
+max_tokens = 2000
+
+[thresholds]
+rd_expense_minimum = 10000.0
+rd_employee_minimum = 3
+
+[output]
+directory = "output"
+formats = ["json", "csv"]

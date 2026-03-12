@@ -1,0 +1,6 @@
+Employee ID,Employee Full Name,Job Title,Department,Annual Salary,FICA Tax,Project
+E001,Alice Chen,Senior Software Engineer,Engineering,145000,11092.50,API Gateway
+E002,Bob Martinez,DevOps Engineer,Engineering,130000,9945.00,API Gateway
+E003,Carol Williams,ML Researcher,Engineering,155000,11857.50,ML Pipeline
+E004,Dave Johnson,Sales Manager,Sales,95000,7267.50,
+E005,Eve Davis,Software Developer,Engineering,120000,9180.00,ML Pipeline
